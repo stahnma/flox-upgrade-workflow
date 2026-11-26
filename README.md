@@ -26,7 +26,21 @@ jobs:
     secrets: inherit
 ```
 
-Then add a `FLOXHUB_TOKEN` repository secret.
+Then, in the calling repo:
+
+1. Add a `FLOXHUB_TOKEN` repository secret. Set it from a real terminal
+   (`gh secret set FLOXHUB_TOKEN`) or the web UI; piping an empty stdin
+   silently stores a blank secret.
+2. Enable **Settings → Actions → General → Workflow permissions → Allow
+   GitHub Actions to create and approve pull requests**. Without it the PR
+   step fails with `GitHub Actions is not permitted to create or approve
+   pull requests`. Or via the API:
+
+   ```sh
+   gh api -X PUT repos/OWNER/REPO/actions/permissions/workflow \
+     -f default_workflow_permissions=read \
+     -F can_approve_pull_request_reviews=true
+   ```
 
 ## Inputs
 
